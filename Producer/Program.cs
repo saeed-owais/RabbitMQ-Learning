@@ -6,4 +6,8 @@ var producer = new ProducerExamples();
 
 //await producer.BasicWorkQueueProducer();
 
-await producer.ReliableWorkQueueProducer();
+//await producer.ReliableWorkQueueProducer();
+
+//await producer.NackRequeueProducer();
+
+await producer.NackDropProducer();

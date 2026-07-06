@@ -6,4 +6,7 @@ var consumer = new ConsumerExamples();
 
 //await consumer.BasicWorkQueueConsumer();
 
-await consumer.ReliableWorkQueueConsumer();
+//await consumer.ReliableWorkQueueConsumer();
+
+await consumer.NackRequeueConsumer();
+await consumer.NackDropConsumer();
