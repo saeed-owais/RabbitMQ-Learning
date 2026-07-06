@@ -45,4 +45,44 @@ public sealed class ConsumerExamples
         Console.WriteLine("Waiting for messages...");
         Console.ReadLine();
     }
+
+    public async Task BasicWorkQueueConsumer()
+    {
+        await using var connection = await _factory.CreateConnectionAsync();
+        await using var channel = await connection.CreateChannelAsync();
+
+        await channel.QueueDeclareAsync(
+            queue: "work_queue",
+            durable: true,
+            exclusive: false,
+            autoDelete: false);
+
+        Console.Write("Worker Name: ");
+        var workerName = Console.ReadLine();
+        Console.WriteLine($"[{workerName}] Waiting...");
+
+        var consumer = new AsyncEventingBasicConsumer(channel);
+
+        consumer.ReceivedAsync += async (_, ea) =>
+        {
+            var body = ea.Body.ToArray();
+            var message = Encoding.UTF8.GetString(body);
+
+            Console.WriteLine($"Received: {message}");
+
+            // Fake work
+            var dots = message.Count(c => c == '.');
+
+            await Task.Delay(dots * 1000);
+
+            Console.WriteLine($"Finished: {message}");
+        };
+
+        await channel.BasicConsumeAsync(
+            queue: "work_queue",
+            autoAck: true,
+            consumer: consumer);
+
+        Console.ReadLine();
+    }
 }

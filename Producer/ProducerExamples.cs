@@ -35,4 +35,36 @@ public sealed class ProducerExamples
 
         Console.WriteLine($"[x] Sent: {message}");
     }
+
+    public async Task BasicWorkQueueProducer()
+    {
+        await using var connection = await _factory.CreateConnectionAsync();
+        await using var channel = await connection.CreateChannelAsync();
+
+        await channel.QueueDeclareAsync(
+            queue: "work_queue",
+            durable: true,
+            exclusive: false,
+            autoDelete: false);
+
+        while (true)
+        {
+            Console.Write("Message (exit to quit): ");
+
+            var message = Console.ReadLine();
+
+            if (message?.Equals("exit", StringComparison.OrdinalIgnoreCase) == true)
+                break;
+
+            var body = Encoding.UTF8.GetBytes(message);
+
+            await channel.BasicPublishAsync(
+                exchange: string.Empty,
+                routingKey: "work_queue",
+                body: body);
+
+            Console.WriteLine($"[x] Sent: {message}");
+        }
+
+    }
 }

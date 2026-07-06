@@ -2,4 +2,6 @@
 
 var producer = new ProducerExamples();
 
-await producer.HelloWorldProducer();
+//await producer.HelloWorldProducer();
+
+await producer.BasicWorkQueueProducer();
