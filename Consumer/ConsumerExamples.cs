@@ -206,4 +206,51 @@ public sealed class ConsumerExamples
         Console.WriteLine("Press Enter to exit...");
         Console.ReadLine();
     }
+
+    public async Task FairDispatchWithBasicQos(string queue)
+    {
+        await using var connection = await _factory.CreateConnectionAsync();
+        await using var channel = await connection.CreateChannelAsync();
+
+        await channel.QueueDeclareAsync(
+           queue: queue,
+           durable: true,
+           exclusive: false,
+           autoDelete: false);
+
+        Console.WriteLine("Fair Dispatch Consumer is waiting for messages...");
+
+        await channel.BasicQosAsync(
+            prefetchSize: 0,
+            prefetchCount: 1,
+            global: false);
+
+        var consumer = new AsyncEventingBasicConsumer(channel);
+
+        consumer.ReceivedAsync += async (_, ea) =>
+        {
+            var body = ea.Body.ToArray();
+            var message = Encoding.UTF8.GetString(body);
+
+            Console.WriteLine($"[x] Received: {message}");
+
+            var dots = message.Count(c => c == '.');
+
+            await Task.Delay(dots * 1000);
+
+            Console.WriteLine($"[✓] Finished: {message}");
+
+            await channel.BasicAckAsync(
+                deliveryTag: ea.DeliveryTag,
+                multiple: false);
+        };
+
+        await channel.BasicConsumeAsync(
+            queue: queue,
+            autoAck: false,
+            consumer: consumer);
+
+        Console.WriteLine("Press Enter to exit...");
+        Console.ReadLine();
+    }
 }

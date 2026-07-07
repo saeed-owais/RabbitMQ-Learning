@@ -8,5 +8,7 @@ var consumer = new ConsumerExamples();
 
 //await consumer.ReliableWorkQueueConsumer();
 
-await consumer.NackRequeueConsumer();
-await consumer.NackDropConsumer();
+//await consumer.NackRequeueConsumer();
+//await consumer.NackDropConsumer();
+
+await consumer.FairDispatchWithBasicQos("fair_dispatch_queue");

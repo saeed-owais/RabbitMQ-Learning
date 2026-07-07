@@ -10,4 +10,6 @@ var producer = new ProducerExamples();
 
 //await producer.NackRequeueProducer();
 
-await producer.NackDropProducer();
+//await producer.NackDropProducer();
+
+await producer.DefaultProducer("fair_dispatch_queue");
