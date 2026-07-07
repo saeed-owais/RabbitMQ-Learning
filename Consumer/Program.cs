@@ -10,7 +10,10 @@ List<IConsumerExample> examples =
     new NackDropConsumer(),
     new FairDispatchConsumer(),
     new FanoutEmailConsumer(),
-    new FanoutLoggingConsumer()
+    new FanoutLoggingConsumer(),
+    new InfoDirectExchangeConsumer(),
+    new WarningDirectExchangeConsumer(),
+    new ErrorDirectExchangeConsumer()
 ];
 
 while (true)
