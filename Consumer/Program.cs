@@ -13,7 +13,9 @@ List<IConsumerExample> examples =
     new FanoutLoggingConsumer(),
     new InfoDirectExchangeConsumer(),
     new WarningDirectExchangeConsumer(),
-    new ErrorDirectExchangeConsumer()
+    new ErrorDirectExchangeConsumer(),
+    new EmailDirectExchangeConsumer(),
+    new MonitoringDirectExchangeConsumer()
 ];
 
 while (true)
