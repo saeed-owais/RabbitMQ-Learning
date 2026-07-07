@@ -1,14 +1,45 @@
 ﻿using Consumer;
+using Consumer.Examples;
 
-var consumer = new ConsumerExamples();
+List<IConsumerExample> examples =
+[
+    new HelloWorldConsumer(),
+    new BasicWorkQueueConsumer(),
+    new ReliableWorkQueueConsumer(),
+    new NackRequeueConsumer(),
+    new NackDropConsumer(),
+    new FairDispatchConsumer(),
+    new FanoutEmailConsumer(),
+    new FanoutLoggingConsumer()
+];
 
-//await consumer.HelloWorldConsumer();
+while (true)
+{
+    Console.Clear();
 
-//await consumer.BasicWorkQueueConsumer();
+    Console.WriteLine("========== RabbitMQ Consumer ==========\n");
 
-//await consumer.ReliableWorkQueueConsumer();
+    for (int i = 0; i < examples.Count; i++)
+    {
+        Console.WriteLine($"{i + 1}. {examples[i].Name}");
+    }
 
-//await consumer.NackRequeueConsumer();
-//await consumer.NackDropConsumer();
+    Console.WriteLine("0. Exit");
+    Console.Write("\nChoose an example: ");
 
-await consumer.FairDispatchWithBasicQos("fair_dispatch_queue");
+    if (!int.TryParse(Console.ReadLine(), out int choice))
+        continue;
+
+    if (choice == 0)
+        break;
+
+    if (choice < 1 || choice > examples.Count)
+        continue;
+
+    Console.Clear();
+
+    await examples[choice - 1].ExecuteAsync();
+
+    Console.WriteLine("\nPress any key to return...");
+    Console.ReadKey();
+}

@@ -1,15 +1,44 @@
 ﻿using Producer;
+using Producer.Examples;
 
-var producer = new ProducerExamples();
+List<IProducerExample> examples =
+[
+    new HelloWorldProducer(),
+    new BasicWorkQueueProducer(),
+    new ReliableWorkQueueProducer(),
+    new NackRequeueProducer(),
+    new NackDropProducer(),
+    new FairDispatchProducer(),
+    new FanoutExchangeProducer()
+];
 
-//await producer.HelloWorldProducer();
+while (true)
+{
+    Console.Clear();
 
-//await producer.BasicWorkQueueProducer();
+    Console.WriteLine("========== RabbitMQ Producer ==========\n");
 
-//await producer.ReliableWorkQueueProducer();
+    for (int i = 0; i < examples.Count; i++)
+    {
+        Console.WriteLine($"{i + 1}. {examples[i].Name}");
+    }
 
-//await producer.NackRequeueProducer();
+    Console.WriteLine("0. Exit");
+    Console.Write("\nChoose an example: ");
 
-//await producer.NackDropProducer();
+    if (!int.TryParse(Console.ReadLine(), out int choice))
+        continue;
 
-await producer.DefaultProducer("fair_dispatch_queue");
+    if (choice == 0)
+        break;
+
+    if (choice < 1 || choice > examples.Count)
+        continue;
+
+    Console.Clear();
+
+    await examples[choice - 1].ExecuteAsync();
+
+    Console.WriteLine("\nPress any key to return...");
+    Console.ReadKey();
+}
