@@ -34,7 +34,8 @@ List<IConsumerExample> examples =
     new DeadLetterConsumer(),
     new OrderConsumer(),
     // Retry 
-    new RetryPatternConsumer()
+    new RetryPatternConsumer(),
+    new MaxRetryConsumer()
 ];
 
 while (true)

@@ -14,7 +14,8 @@ List<IProducerExample> examples =
     new DirectExchangeProducer(),
     new TopicExchangeProducer(),
     new DeadLetterQueueProducer(),
-    new RetryPatternProducer()
+    new RetryPatternProducer(),
+    new MaxRetryProducer()
 ];
 
 while (true)
