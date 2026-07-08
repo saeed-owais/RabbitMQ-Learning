@@ -10,7 +10,8 @@ List<IProducerExample> examples =
     new NackDropProducer(),
     new FairDispatchProducer(),
     new FanoutExchangeProducer(),
-    new DirectExchangeProducer()
+    new DirectExchangeProducer(),
+    new TopicExchangeProducer()
 ];
 
 while (true)

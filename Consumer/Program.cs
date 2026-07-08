@@ -15,7 +15,11 @@ List<IConsumerExample> examples =
     new WarningDirectExchangeConsumer(),
     new ErrorDirectExchangeConsumer(),
     new EmailDirectExchangeConsumer(),
-    new MonitoringDirectExchangeConsumer()
+    new MonitoringDirectExchangeConsumer(),
+    new UserTopicConsumer(),
+    new OrderTopicConsumer(),
+    new AuditTopicConsumer(),
+    new CreatedTopicConsumer()
 ];
 
 while (true)
