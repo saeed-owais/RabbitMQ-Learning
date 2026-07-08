@@ -1,5 +1,6 @@
 ﻿using Producer;
 using Producer.Examples;
+using Producer.Examples.RetryQueue;
 
 List<IProducerExample> examples =
 [
@@ -12,7 +13,8 @@ List<IProducerExample> examples =
     new FanoutExchangeProducer(),
     new DirectExchangeProducer(),
     new TopicExchangeProducer(),
-    new DeadLetterQueueProducer()
+    new DeadLetterQueueProducer(),
+    new RetryPatternProducer()
 ];
 
 while (true)

@@ -3,6 +3,7 @@ using Consumer.Examples;
 using Consumer.Examples.DeadLetterQueue;
 using Consumer.Examples.DirectExchange;
 using Consumer.Examples.FanoutExchange;
+using Consumer.Examples.RetryPattern;
 using Consumer.Examples.TopicExchange;
 using Consumer.Examples.WorkQueue;
 
@@ -31,7 +32,9 @@ List<IConsumerExample> examples =
     new CreatedTopicConsumer(),
     // Dead Letter Queue
     new DeadLetterConsumer(),
-    new OrderConsumer()
+    new OrderConsumer(),
+    // Retry 
+    new RetryPatternConsumer()
 ];
 
 while (true)
