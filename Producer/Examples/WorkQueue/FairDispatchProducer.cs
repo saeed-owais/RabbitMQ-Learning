@@ -1,6 +1,6 @@
 ﻿using RabbitMQ.Client;
 using System.Text;
-namespace Producer.Examples
+namespace Producer.Examples.WorkQueue
 {
     internal class FairDispatchProducer : IProducerExample
     {

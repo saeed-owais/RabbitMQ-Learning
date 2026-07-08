@@ -1,6 +1,7 @@
 ﻿using Producer;
 using Producer.Examples;
 using Producer.Examples.RetryQueue;
+using Producer.Examples.WorkQueue;
 
 List<IProducerExample> examples =
 [

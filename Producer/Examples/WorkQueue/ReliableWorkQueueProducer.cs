@@ -1,10 +1,10 @@
 ﻿using RabbitMQ.Client;
 using System.Text;
-namespace Producer.Examples;
+namespace Producer.Examples.WorkQueue;
 
-internal class BasicWorkQueueProducer : IProducerExample
+internal class ReliableWorkQueueProducer : IProducerExample
 {
-    public string Name => "Basic Work Queue Producer";
+    public string Name => "Reliable Work Queue Producer";
 
     public async Task ExecuteAsync()
     {
@@ -12,10 +12,15 @@ internal class BasicWorkQueueProducer : IProducerExample
         await using var channel = await connection.CreateChannelAsync();
 
         await channel.QueueDeclareAsync(
-            queue: "work_queue",
+            queue: "reliable_work_queue",
             durable: true,
             exclusive: false,
             autoDelete: false);
+
+        var properties = new BasicProperties()
+        {
+            Persistent = true
+        };
 
         while (true)
         {
@@ -26,16 +31,15 @@ internal class BasicWorkQueueProducer : IProducerExample
             if (message?.Equals("q", StringComparison.OrdinalIgnoreCase) == true)
                 break;
 
-            var body = Encoding.UTF8.GetBytes(message);
-
             await channel.BasicPublishAsync(
                 exchange: string.Empty,
-                routingKey: "work_queue",
-                body: body);
+                routingKey: "reliable_work_queue",
+                mandatory: true,
+                basicProperties: properties,
+                body: Encoding.UTF8.GetBytes(message));
 
-            Console.WriteLine($"[x] Sent: {message}");
+            Console.WriteLine($"Sent: {message}");
         }
-
     }
 
 }

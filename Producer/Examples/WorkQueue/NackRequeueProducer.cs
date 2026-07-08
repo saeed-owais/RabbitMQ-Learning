@@ -1,10 +1,11 @@
 ﻿using RabbitMQ.Client;
 using System.Text;
-namespace Producer.Examples;
 
-internal class NackDropProducer : IProducerExample
+namespace Producer.Examples.WorkQueue;
+
+internal class NackRequeueProducer : IProducerExample
 {
-    public string Name => "Nack Drop Producer";
+    public string Name => "Nack Requeue Producer";
 
     public async Task ExecuteAsync()
     {
@@ -12,7 +13,7 @@ internal class NackDropProducer : IProducerExample
         await using var channel = await connection.CreateChannelAsync();
 
         await channel.QueueDeclareAsync(
-            queue: "nack_drop_queue",
+            queue: "nack_requeue_queue",
             durable: true,
             exclusive: false,
             autoDelete: false);
@@ -31,7 +32,7 @@ internal class NackDropProducer : IProducerExample
 
             await channel.BasicPublishAsync(
                 exchange: string.Empty,
-                routingKey: "nack_drop_queue",
+                routingKey: "nack_requeue_queue",
                 mandatory: true,
                 basicProperties: properties,
                 body: Encoding.UTF8.GetBytes(message));
