@@ -1,5 +1,6 @@
 ﻿using Consumer;
 using Consumer.Examples;
+using Consumer.Examples.DeadLetterQueue;
 using Consumer.Examples.DirectExchange;
 using Consumer.Examples.FanoutExchange;
 using Consumer.Examples.TopicExchange;
@@ -27,7 +28,10 @@ List<IConsumerExample> examples =
     new UserTopicConsumer(),
     new OrderTopicConsumer(),
     new AuditTopicConsumer(),
-    new CreatedTopicConsumer()
+    new CreatedTopicConsumer(),
+    // Dead Letter Queue
+    new DeadLetterConsumer(),
+    new OrderConsumer()
 ];
 
 while (true)

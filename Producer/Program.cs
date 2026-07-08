@@ -11,7 +11,8 @@ List<IProducerExample> examples =
     new FairDispatchProducer(),
     new FanoutExchangeProducer(),
     new DirectExchangeProducer(),
-    new TopicExchangeProducer()
+    new TopicExchangeProducer(),
+    new DeadLetterQueueProducer()
 ];
 
 while (true)
