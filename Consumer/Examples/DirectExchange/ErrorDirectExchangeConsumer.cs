@@ -2,11 +2,11 @@
 using RabbitMQ.Client.Events;
 using System.Text;
 
-namespace Consumer.Examples;
+namespace Consumer.Examples.DirectExchange;
 
-internal class EmailDirectExchangeConsumer : IConsumerExample
+internal class ErrorDirectExchangeConsumer : IConsumerExample
 {
-    public string Name => "Email Direct Exchange Consumer";
+    public string Name => "Error Direct Exchange Consumer";
 
     public async Task ExecuteAsync()
     {
@@ -20,20 +20,15 @@ internal class EmailDirectExchangeConsumer : IConsumerExample
             autoDelete: false);
 
         await channel.QueueDeclareAsync(
-            queue: "email_queue",
+            queue: "error_queue",
             durable: true,
             exclusive: false,
             autoDelete: false);
 
         await channel.QueueBindAsync(
-            queue: "email_queue",
+            queue: "error_queue",
             exchange: "direct_logs",
-            routingKey: "info");
-
-        await channel.QueueBindAsync(
-            queue: "email_queue",
-            exchange: "direct_logs",
-            routingKey: "warning");
+            routingKey: "error");
 
         await channel.BasicQosAsync(0, 1, false);
 
@@ -43,7 +38,7 @@ internal class EmailDirectExchangeConsumer : IConsumerExample
         {
             var message = Encoding.UTF8.GetString(ea.Body.ToArray());
 
-            Console.WriteLine($"[EMAIL] [{ea.RoutingKey}] {message}");
+            Console.WriteLine($"[ERROR] {message}");
 
             await Task.Delay(1000);
 
@@ -51,11 +46,11 @@ internal class EmailDirectExchangeConsumer : IConsumerExample
         };
 
         await channel.BasicConsumeAsync(
-            queue: "email_queue",
+            queue: "error_queue",
             autoAck: false,
             consumer: consumer);
 
-        Console.WriteLine("Waiting for email messages...");
+        Console.WriteLine("Waiting for ERROR messages...");
         Console.ReadLine();
     }
 }

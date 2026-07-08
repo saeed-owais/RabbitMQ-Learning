@@ -2,11 +2,11 @@
 using RabbitMQ.Client.Events;
 using System.Text;
 
-namespace Consumer.Examples;
+namespace Consumer.Examples.DirectExchange;
 
-internal class MonitoringDirectExchangeConsumer : IConsumerExample
+internal class EmailDirectExchangeConsumer : IConsumerExample
 {
-    public string Name => "Monitoring Direct Exchange Consumer";
+    public string Name => "Email Direct Exchange Consumer";
 
     public async Task ExecuteAsync()
     {
@@ -20,20 +20,20 @@ internal class MonitoringDirectExchangeConsumer : IConsumerExample
             autoDelete: false);
 
         await channel.QueueDeclareAsync(
-            queue: "monitoring_queue",
+            queue: "email_queue",
             durable: true,
             exclusive: false,
             autoDelete: false);
 
         await channel.QueueBindAsync(
-            queue: "monitoring_queue",
+            queue: "email_queue",
             exchange: "direct_logs",
-            routingKey: "warning");
+            routingKey: "info");
 
         await channel.QueueBindAsync(
-            queue: "monitoring_queue",
+            queue: "email_queue",
             exchange: "direct_logs",
-            routingKey: "error");
+            routingKey: "warning");
 
         await channel.BasicQosAsync(0, 1, false);
 
@@ -43,7 +43,7 @@ internal class MonitoringDirectExchangeConsumer : IConsumerExample
         {
             var message = Encoding.UTF8.GetString(ea.Body.ToArray());
 
-            Console.WriteLine($"[MONITOR] [{ea.RoutingKey}] {message}");
+            Console.WriteLine($"[EMAIL] [{ea.RoutingKey}] {message}");
 
             await Task.Delay(1000);
 
@@ -51,11 +51,11 @@ internal class MonitoringDirectExchangeConsumer : IConsumerExample
         };
 
         await channel.BasicConsumeAsync(
-            queue: "monitoring_queue",
+            queue: "email_queue",
             autoAck: false,
             consumer: consumer);
 
-        Console.WriteLine("Waiting for monitoring messages...");
+        Console.WriteLine("Waiting for email messages...");
         Console.ReadLine();
     }
 }

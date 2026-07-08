@@ -1,21 +1,29 @@
 ﻿using Consumer;
 using Consumer.Examples;
+using Consumer.Examples.DirectExchange;
+using Consumer.Examples.FanoutExchange;
+using Consumer.Examples.TopicExchange;
+using Consumer.Examples.WorkQueue;
 
 List<IConsumerExample> examples =
 [
     new HelloWorldConsumer(),
+    // Work Queue
     new BasicWorkQueueConsumer(),
     new ReliableWorkQueueConsumer(),
     new NackRequeueConsumer(),
     new NackDropConsumer(),
     new FairDispatchConsumer(),
+    // Publish/Subscribe
     new FanoutEmailConsumer(),
     new FanoutLoggingConsumer(),
+    // Routing  
     new InfoDirectExchangeConsumer(),
     new WarningDirectExchangeConsumer(),
     new ErrorDirectExchangeConsumer(),
     new EmailDirectExchangeConsumer(),
     new MonitoringDirectExchangeConsumer(),
+    // Topics   
     new UserTopicConsumer(),
     new OrderTopicConsumer(),
     new AuditTopicConsumer(),

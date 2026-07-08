@@ -1,7 +1,7 @@
 ﻿using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using System.Text;
-namespace Consumer.Examples;
+namespace Consumer.Examples.WorkQueue;
 
 internal class NackRequeueConsumer : IConsumerExample
 {

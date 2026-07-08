@@ -2,11 +2,11 @@
 using RabbitMQ.Client.Events;
 using System.Text;
 
-namespace Consumer.Examples;
+namespace Consumer.Examples.DirectExchange;
 
-internal class ErrorDirectExchangeConsumer : IConsumerExample
+internal class MonitoringDirectExchangeConsumer : IConsumerExample
 {
-    public string Name => "Error Direct Exchange Consumer";
+    public string Name => "Monitoring Direct Exchange Consumer";
 
     public async Task ExecuteAsync()
     {
@@ -20,13 +20,18 @@ internal class ErrorDirectExchangeConsumer : IConsumerExample
             autoDelete: false);
 
         await channel.QueueDeclareAsync(
-            queue: "error_queue",
+            queue: "monitoring_queue",
             durable: true,
             exclusive: false,
             autoDelete: false);
 
         await channel.QueueBindAsync(
-            queue: "error_queue",
+            queue: "monitoring_queue",
+            exchange: "direct_logs",
+            routingKey: "warning");
+
+        await channel.QueueBindAsync(
+            queue: "monitoring_queue",
             exchange: "direct_logs",
             routingKey: "error");
 
@@ -38,7 +43,7 @@ internal class ErrorDirectExchangeConsumer : IConsumerExample
         {
             var message = Encoding.UTF8.GetString(ea.Body.ToArray());
 
-            Console.WriteLine($"[ERROR] {message}");
+            Console.WriteLine($"[MONITOR] [{ea.RoutingKey}] {message}");
 
             await Task.Delay(1000);
 
@@ -46,11 +51,11 @@ internal class ErrorDirectExchangeConsumer : IConsumerExample
         };
 
         await channel.BasicConsumeAsync(
-            queue: "error_queue",
+            queue: "monitoring_queue",
             autoAck: false,
             consumer: consumer);
 
-        Console.WriteLine("Waiting for ERROR messages...");
+        Console.WriteLine("Waiting for monitoring messages...");
         Console.ReadLine();
     }
 }

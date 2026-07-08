@@ -2,7 +2,7 @@
 using RabbitMQ.Client.Events;
 using System.Text;
 
-namespace Consumer.Examples;
+namespace Consumer.Examples.FanoutExchange;
 
 internal class FanoutLoggingConsumer : IConsumerExample
 {

@@ -1,24 +1,26 @@
 ﻿using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using System.Text;
-namespace Consumer.Examples;
 
-internal class ReliableWorkQueueConsumer : IConsumerExample
+namespace Consumer.Examples.WorkQueue;
+
+internal class BasicWorkQueueConsumer : IConsumerExample
 {
-    public string Name => "Reliable Work Queue Consumer";
-
+    public string Name => "Basic Work Queue Consumer";
     public async Task ExecuteAsync()
     {
         await using var connection = await RabbitMqSettings.Factory.CreateConnectionAsync();
         await using var channel = await connection.CreateChannelAsync();
 
         await channel.QueueDeclareAsync(
-            queue: "reliable_work_queue",
+            queue: "work_queue",
             durable: true,
             exclusive: false,
             autoDelete: false);
 
-        Console.WriteLine("Reliable Work Queue Consumer is waiting for messages...");
+        Console.Write("Worker Name: ");
+        var workerName = Console.ReadLine();
+        Console.WriteLine($"[{workerName}] Waiting...");
 
         var consumer = new AsyncEventingBasicConsumer(channel);
 
@@ -27,25 +29,22 @@ internal class ReliableWorkQueueConsumer : IConsumerExample
             var body = ea.Body.ToArray();
             var message = Encoding.UTF8.GetString(body);
 
-            Console.WriteLine($"[x] Received: {message}");
+            Console.WriteLine($"Received: {message}");
 
+            // Fake work
             var dots = message.Count(c => c == '.');
 
             await Task.Delay(dots * 1000);
 
-            Console.WriteLine($"[✓] Finished: {message}");
-
-            await channel.BasicAckAsync(
-                deliveryTag: ea.DeliveryTag,
-                multiple: false);
+            Console.WriteLine($"Finished: {message}");
         };
 
         await channel.BasicConsumeAsync(
-            queue: "reliable_work_queue",
-            autoAck: false,
+            queue: "work_queue",
+            autoAck: true,
             consumer: consumer);
 
-        Console.WriteLine("Press Enter to exit...");
         Console.ReadLine();
     }
+
 }
