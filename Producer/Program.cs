@@ -2,6 +2,7 @@
 using Producer.Examples;
 using Producer.Examples.PublisherConfirms;
 using Producer.Examples.RetryQueue;
+using Producer.Examples.Rpc;
 using Producer.Examples.TTL;
 using Producer.Examples.WorkQueue;
 
@@ -26,7 +27,9 @@ List<IProducerExample> examples =
     new QueueTtlProducer(),
     new MessageTtlProducer(),
     // Publisher Confirms
-    new PublisherConfirmsProducer()
+    new PublisherConfirmsProducer(),
+    // RPC
+    new RpcClient()
 ];
 
 while (true)

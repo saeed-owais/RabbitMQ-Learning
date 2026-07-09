@@ -5,6 +5,7 @@ using Consumer.Examples.DirectExchange;
 using Consumer.Examples.FanoutExchange;
 using Consumer.Examples.PublisherConfirms;
 using Consumer.Examples.RetryPattern;
+using Consumer.Examples.Rpc;
 using Consumer.Examples.TopicExchange;
 using Consumer.Examples.TTL;
 using Consumer.Examples.WorkQueue;
@@ -42,7 +43,9 @@ List<IConsumerExample> examples =
     new QueueTtlConsumer(),
     new MessageTtlConsumer(),
     // Publisher Confirms   
-    new PublisherConfirmsConsumer()
+    new PublisherConfirmsConsumer(),
+    // RPC
+    new RpcServer()
 ];
 
 while (true)
