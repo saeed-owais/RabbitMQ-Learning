@@ -1,5 +1,6 @@
 ﻿using Consumer;
 using Consumer.Examples;
+using Consumer.Examples.Advanced;
 using Consumer.Examples.DeadLetterQueue;
 using Consumer.Examples.DirectExchange;
 using Consumer.Examples.FanoutExchange;
@@ -45,7 +46,9 @@ List<IConsumerExample> examples =
     // Publisher Confirms   
     new PublisherConfirmsConsumer(),
     // RPC
-    new RpcServer()
+    new RpcServer(),
+    // Competing Consumers
+    new CompetingConsumer()
 ];
 
 while (true)

@@ -1,5 +1,6 @@
 ﻿using Producer;
 using Producer.Examples;
+using Producer.Examples.Advanced;
 using Producer.Examples.PublisherConfirms;
 using Producer.Examples.RetryQueue;
 using Producer.Examples.Rpc;
@@ -29,7 +30,9 @@ List<IProducerExample> examples =
     // Publisher Confirms
     new PublisherConfirmsProducer(),
     // RPC
-    new RpcClient()
+    new RpcClient(),
+    // Competing Consumers
+    new CompetingProducer()
 ];
 
 while (true)
