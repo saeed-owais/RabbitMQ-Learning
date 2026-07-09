@@ -22,7 +22,11 @@ internal class MessageTtlConsumer : IConsumerExample
             queue: "session.queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         await channel.QueueBindAsync(
             queue: "session.queue",

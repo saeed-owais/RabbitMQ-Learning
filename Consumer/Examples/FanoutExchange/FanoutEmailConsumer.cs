@@ -20,10 +20,13 @@ internal class FanoutEmailConsumer : IConsumerExample
 
         await channel.QueueDeclareAsync(
             queue: "email_queue",
-            durable: false,
+            durable: true,
             exclusive: false,
             autoDelete: false,
-            arguments: null);
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         await channel.QueueBindAsync(
             queue: "email_queue",

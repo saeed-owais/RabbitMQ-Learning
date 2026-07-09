@@ -3,7 +3,6 @@ using Consumer.Examples;
 using Consumer.Examples.DeadLetterQueue;
 using Consumer.Examples.DirectExchange;
 using Consumer.Examples.FanoutExchange;
-using Consumer.Examples.PriorityQueue;
 using Consumer.Examples.PublisherConfirms;
 using Consumer.Examples.RetryPattern;
 using Consumer.Examples.TopicExchange;
@@ -42,9 +41,6 @@ List<IConsumerExample> examples =
     // TTL  
     new QueueTtlConsumer(),
     new MessageTtlConsumer(),
-    new QueueExpirationConsumer(),
-    // Priority Queue
-    new PriorityQueueConsumer(),
     // Publisher Confirms   
     new PublisherConfirmsConsumer()
 ];

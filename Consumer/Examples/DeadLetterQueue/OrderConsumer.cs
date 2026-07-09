@@ -30,6 +30,7 @@ internal class OrderConsumer : IConsumerExample
             autoDelete: false,
             arguments: new Dictionary<string, object?>
             {
+                ["x-queue-type"] = "quorum",
                 ["x-dead-letter-exchange"] = "orders.dlx",
                 ["x-dead-letter-routing-key"] = "dead"
             });

@@ -16,7 +16,11 @@ internal class ReliableWorkQueueConsumer : IConsumerExample
             queue: "reliable_work_queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         Console.WriteLine("Reliable Work Queue Consumer is waiting for messages...");
 

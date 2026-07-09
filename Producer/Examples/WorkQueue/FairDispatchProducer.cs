@@ -1,46 +1,49 @@
 ﻿using RabbitMQ.Client;
 using System.Text;
-namespace Producer.Examples.WorkQueue
+namespace Producer.Examples.WorkQueue;
+
+internal class FairDispatchProducer : IProducerExample
 {
-    internal class FairDispatchProducer : IProducerExample
+    public string Name => "Fair Dispatch Producer";
+
+    public async Task ExecuteAsync()
     {
-        public string Name => "Fair Dispatch Producer";
+        await using var connection = await RabbitMqSettings.Factory.CreateConnectionAsync();
+        await using var channel = await connection.CreateChannelAsync();
 
-        public async Task ExecuteAsync()
+        await channel.QueueDeclareAsync(
+            queue: "fair_dispatch_queue",
+            durable: true,
+            exclusive: false,
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
+
+        var properties = new BasicProperties()
         {
-            await using var connection = await RabbitMqSettings.Factory.CreateConnectionAsync();
-            await using var channel = await connection.CreateChannelAsync();
+            Persistent = true
+        };
 
-            await channel.QueueDeclareAsync(
-                queue: "fair_dispatch_queue",
-                durable: true,
-                exclusive: false,
-                autoDelete: false);
+        while (true)
+        {
+            Console.Write("Message (q to quit): ");
 
-            var properties = new BasicProperties()
-            {
-                Persistent = true
-            };
+            var message = Console.ReadLine();
 
-            while (true)
-            {
-                Console.Write("Message (q to quit): ");
+            if (message?.Equals("q", StringComparison.OrdinalIgnoreCase) == true)
+                break;
 
-                var message = Console.ReadLine();
+            await channel.BasicPublishAsync(
+                exchange: string.Empty,
+                routingKey: "fair_dispatch_queue",
+                mandatory: true,
+                basicProperties: properties,
+                body: Encoding.UTF8.GetBytes(message));
 
-                if (message?.Equals("q", StringComparison.OrdinalIgnoreCase) == true)
-                    break;
-
-                await channel.BasicPublishAsync(
-                    exchange: string.Empty,
-                    routingKey: "fair_dispatch_queue",
-                    mandatory: true,
-                    basicProperties: properties,
-                    body: Encoding.UTF8.GetBytes(message));
-
-                Console.WriteLine($"Sent: {message}");
-            }
+            Console.WriteLine($"Sent: {message}");
         }
-
     }
+
 }

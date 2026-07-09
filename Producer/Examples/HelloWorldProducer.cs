@@ -14,7 +14,11 @@ internal class HelloWorldProducer : IProducerExample
             queue: "hello",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         Console.Write("Message: ");
         var message = Console.ReadLine();

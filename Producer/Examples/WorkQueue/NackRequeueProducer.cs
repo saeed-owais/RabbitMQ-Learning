@@ -16,7 +16,11 @@ internal class NackRequeueProducer : IProducerExample
             queue: "nack_requeue_queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         var properties = new BasicProperties()
         {

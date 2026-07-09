@@ -23,7 +23,11 @@ internal class WarningDirectExchangeConsumer : IConsumerExample
             queue: "warning_queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         await channel.QueueBindAsync(
             queue: "warning_queue",

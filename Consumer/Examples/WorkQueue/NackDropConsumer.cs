@@ -17,7 +17,11 @@ internal class NackDropConsumer : IConsumerExample
             queue: "nack_drop_queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         Console.WriteLine("Nack Drop Consumer is waiting for messages...");
 

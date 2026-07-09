@@ -8,6 +8,7 @@ public static class RabbitMqSettings
     {
         HostName = "localhost",
         UserName = "admin",
-        Password = "admin123"
+        Password = "admin123",
+        VirtualHost = "quorum-demo"
     };
 }

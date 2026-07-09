@@ -22,7 +22,11 @@ internal class CreatedTopicConsumer : IConsumerExample
             "created_queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         await channel.QueueBindAsync(
             "created_queue",

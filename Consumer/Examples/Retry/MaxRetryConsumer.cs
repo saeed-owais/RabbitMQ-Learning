@@ -27,6 +27,7 @@ internal class MaxRetryConsumer : IConsumerExample
             autoDelete: false,
             arguments: new Dictionary<string, object?>
             {
+                ["x-queue-type"] = "quorum",
                 ["x-dead-letter-exchange"] = "file.retry.exchange",
                 ["x-dead-letter-routing-key"] = "retry"
             });
@@ -39,6 +40,7 @@ internal class MaxRetryConsumer : IConsumerExample
             autoDelete: false,
             arguments: new Dictionary<string, object?>
             {
+                ["x-queue-type"] = "quorum",
                 ["x-message-ttl"] = 5000,
                 ["x-dead-letter-exchange"] = "file.exchange",
                 ["x-dead-letter-routing-key"] = "upload"
@@ -49,7 +51,11 @@ internal class MaxRetryConsumer : IConsumerExample
             queue: "file.parking.queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         // Bindings
         await channel.QueueBindAsync(

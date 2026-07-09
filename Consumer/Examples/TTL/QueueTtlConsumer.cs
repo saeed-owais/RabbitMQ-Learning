@@ -25,6 +25,7 @@ internal class QueueTtlConsumer : IConsumerExample
             autoDelete: false,
             arguments: new Dictionary<string, object?>
             {
+                ["x-queue-type"] = "quorum",
                 ["x-message-ttl"] = 15000
             });
 

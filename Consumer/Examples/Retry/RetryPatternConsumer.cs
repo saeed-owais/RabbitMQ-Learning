@@ -33,6 +33,7 @@ internal class RetryPatternConsumer : IConsumerExample
             autoDelete: false,
             arguments: new Dictionary<string, object?>
             {
+                ["x-queue-type"] = "quorum",
                 ["x-dead-letter-exchange"] = "upload.retry.exchange",
                 ["x-dead-letter-routing-key"] = "retry"
             });
@@ -45,6 +46,7 @@ internal class RetryPatternConsumer : IConsumerExample
             autoDelete: false,
             arguments: new Dictionary<string, object?>
             {
+                ["x-queue-type"] = "quorum",
                 ["x-message-ttl"] = 5000,
                 ["x-dead-letter-exchange"] = "upload.exchange",
                 ["x-dead-letter-routing-key"] = "upload"

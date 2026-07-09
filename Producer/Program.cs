@@ -1,6 +1,5 @@
 ﻿using Producer;
 using Producer.Examples;
-using Producer.Examples.PriorityQueue;
 using Producer.Examples.PublisherConfirms;
 using Producer.Examples.RetryQueue;
 using Producer.Examples.TTL;
@@ -26,9 +25,6 @@ List<IProducerExample> examples =
     // TTL
     new QueueTtlProducer(),
     new MessageTtlProducer(),
-    new QueueExpirationProducer(),
-    // Priority Queue
-    new PriorityQueueProducer(),
     // Publisher Confirms
     new PublisherConfirmsProducer()
 ];

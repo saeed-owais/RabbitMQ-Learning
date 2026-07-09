@@ -20,10 +20,13 @@ internal class FanoutLoggingConsumer : IConsumerExample
 
         await channel.QueueDeclareAsync(
             queue: "logging_queue",
-            durable: false,
+            durable: true,
             exclusive: false,
             autoDelete: false,
-            arguments: null);
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         await channel.QueueBindAsync(
             queue: "logging_queue",

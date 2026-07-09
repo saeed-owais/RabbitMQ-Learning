@@ -15,7 +15,11 @@ internal class ReliableWorkQueueProducer : IProducerExample
             queue: "reliable_work_queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         var properties = new BasicProperties()
         {

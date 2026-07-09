@@ -16,7 +16,11 @@ internal class BasicWorkQueueConsumer : IConsumerExample
             queue: "work_queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         Console.Write("Worker Name: ");
         var workerName = Console.ReadLine();

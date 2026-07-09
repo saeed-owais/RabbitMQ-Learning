@@ -15,7 +15,11 @@ internal class BasicWorkQueueProducer : IProducerExample
             queue: "work_queue",
             durable: true,
             exclusive: false,
-            autoDelete: false);
+            autoDelete: false,
+            arguments: new Dictionary<string, object?>
+            {
+                ["x-queue-type"] = "quorum"
+            });
 
         while (true)
         {
