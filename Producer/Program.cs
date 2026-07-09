@@ -32,7 +32,9 @@ List<IProducerExample> examples =
     // RPC
     new RpcClient(),
     // Competing Consumers
-    new CompetingProducer()
+    new CompetingProducer(),
+    // Idempotent Producer
+    new IdempotentProducer()
 ];
 
 while (true)

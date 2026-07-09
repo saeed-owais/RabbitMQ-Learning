@@ -48,7 +48,9 @@ List<IConsumerExample> examples =
     // RPC
     new RpcServer(),
     // Competing Consumers
-    new CompetingConsumer()
+    new CompetingConsumer(),
+    // Idempotent Consumer
+    new IdempotentConsumer()
 ];
 
 while (true)
