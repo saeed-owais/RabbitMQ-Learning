@@ -1,5 +1,6 @@
 ﻿using Producer;
 using Producer.Examples;
+using Producer.Examples.PriorityQueue;
 using Producer.Examples.RetryQueue;
 using Producer.Examples.TTL;
 using Producer.Examples.WorkQueue;
@@ -24,7 +25,9 @@ List<IProducerExample> examples =
     // TTL
     new QueueTtlProducer(),
     new MessageTtlProducer(),
-    new QueueExpirationProducer()
+    new QueueExpirationProducer(),
+    // Priority Queue
+    new PriorityQueueProducer()
 ];
 
 while (true)
