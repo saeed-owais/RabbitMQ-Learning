@@ -5,6 +5,7 @@ using Consumer.Examples.DirectExchange;
 using Consumer.Examples.FanoutExchange;
 using Consumer.Examples.RetryPattern;
 using Consumer.Examples.TopicExchange;
+using Consumer.Examples.TTL;
 using Consumer.Examples.WorkQueue;
 
 List<IConsumerExample> examples =
@@ -35,7 +36,11 @@ List<IConsumerExample> examples =
     new OrderConsumer(),
     // Retry 
     new RetryPatternConsumer(),
-    new MaxRetryConsumer()
+    new MaxRetryConsumer(),
+    // TTL  
+    new QueueTtlConsumer(),
+    new MessageTtlConsumer(),
+    new QueueExpirationConsumer()
 ];
 
 while (true)

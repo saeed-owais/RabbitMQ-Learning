@@ -1,22 +1,30 @@
 ﻿using Producer;
 using Producer.Examples;
 using Producer.Examples.RetryQueue;
+using Producer.Examples.TTL;
 using Producer.Examples.WorkQueue;
 
 List<IProducerExample> examples =
 [
     new HelloWorldProducer(),
+    // Work Queue
     new BasicWorkQueueProducer(),
     new ReliableWorkQueueProducer(),
     new NackRequeueProducer(),
     new NackDropProducer(),
     new FairDispatchProducer(),
+    //
     new FanoutExchangeProducer(),
     new DirectExchangeProducer(),
     new TopicExchangeProducer(),
     new DeadLetterQueueProducer(),
+    // Retry
     new RetryPatternProducer(),
-    new MaxRetryProducer()
+    new MaxRetryProducer(),
+    // TTL
+    new QueueTtlProducer(),
+    new MessageTtlProducer(),
+    new QueueExpirationProducer()
 ];
 
 while (true)
